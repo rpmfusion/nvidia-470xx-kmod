@@ -74,6 +74,7 @@ Patch91:    0091-backport-MODULE_DESCRIPTION-changes-from-580.159.03-.patch
 Patch100:   gcc-14.patch
 Patch101:   nvidia-UBSAN.patch
 Patch107:   nvidia-470xx-fix-linux-7.2.v5.patch
+Patch108:   nvidia-470xx-fix-linux-7.4.patch
 
 # needed for plague to make sure it builds for i586 and i686
 ExclusiveArch:  x86_64
@@ -136,6 +137,7 @@ done
 %changelog
 * Wed Dec 02 2026 Sérgio Basto <sergio@serjux.com> - 3:470.256.02-23
 - Sync with debian_470.256.02-11
+- Fix for kernel 7.4
 
 * Mon Sep 21 2026 Sérgio Basto <sergio@serjux.com> - 3:470.256.02-22
 - Rename nvidia-470xx-VMA_LOCK_OFFSET.patch to 0084-backport-vma-locking-changes-from-595.44.03.patch and add a fix.
