@@ -12,7 +12,7 @@ Name:          nvidia-470xx-kmod
 Epoch:         3
 Version:       470.256.02
 # Taken over by kmodtool
-Release:       22%{?dist}
+Release:       23%{?dist}
 
 License:       Redistributable, no modification permitted
 Summary:       NVIDIA 470xx display driver kernel module
@@ -59,18 +59,21 @@ Patch76:    0076-backport-nv_in_hardirq-changes-from-580.119.02.patch
 Patch77:    0077-backport-vma_flags_set_word-changes-from-580.126.09.patch
 Patch78:    0078-backport-vma_flags_set_word-changes-from-580.126.09-.patch
 Patch79:    0079-backport-dma_map_ops_has_map_phys-changes-from-580.1.patch
-Patch80:    0080-backport-for_each_-_plane_in_state-changes-from-580..patch
-Patch81:    0081-support-fallback-for-for_each_-_plane_in_state.patch
-Patch82:    0082-backport-for_each_-_crtc_in_state-changes-from-580.1.patch
-Patch83:    0083-support-fallback-for-for_each_-_crtc_in_state.patch
-Patch84:    0084-backport-vma-locking-changes-from-595.44.03.patch
-Patch85:    0085-fix-dma-fence-470xx.patch
-Patch86:    0086-add-MODULE_DESCRIPTION-470xx.patch
+Patch80:    0080-backport-for_each_-_connector_in_state-changes-from-.patch
+Patch81:    0081-backport-for_each_-_crtc_in_state-changes-from-535.3.patch
+Patch82:    0082-backport-for_each_-_plane_in_state-changes-from-535..patch
+Patch83:    0083-backport-dma_fence_signal-changes-from-535.309.01.patch
+Patch84:    0084-backport-is_vma_write_locked_has_mm_lock_seq_arg-cha.patch
+Patch86:    0086-backport-acpi-changes-from-510.85.02.patch
+Patch87:    0087-backport-drm_atomic_commit_struct_present-changes-fr.patch
+Patch88:    0088-backport-strncpy-changes-from-580.178.04.patch
+Patch89:    0089-backport-strncpy-changes-from-580.178.04-uvm-part.patch
+Patch90:    0090-backport-MODULE_DESCRIPTION-changes-from-580.159.03.patch
+Patch91:    0091-backport-MODULE_DESCRIPTION-changes-from-580.159.03-.patch
 
-Patch90:  gcc-14.patch
-Patch91:  nvidia-UBSAN.patch
-Patch107:  nvidia-470xx-fix-linux-7.2.v5.patch
-Patch108:  nvidia-470xx-fix-linux-7.3.patch
+Patch100:   gcc-14.patch
+Patch101:   nvidia-UBSAN.patch
+Patch107:   nvidia-470xx-fix-linux-7.2.v5.patch
 
 # needed for plague to make sure it builds for i586 and i686
 ExclusiveArch:  x86_64
@@ -131,6 +134,9 @@ done
 %{?akmod_install}
 
 %changelog
+* Wed Dec 02 2026 Sérgio Basto <sergio@serjux.com> - 3:470.256.02-23
+- Sync with debian_470.256.02-11
+
 * Mon Sep 21 2026 Sérgio Basto <sergio@serjux.com> - 3:470.256.02-22
 - Rename nvidia-470xx-VMA_LOCK_OFFSET.patch to 0084-backport-vma-locking-changes-from-595.44.03.patch and add a fix.
 - Sync more changes with Debian:
